@@ -1,0 +1,95 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0078d4', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#0078d4', 'lineColor': '#333333', 'secondaryColor': '#006400', 'tertiaryColor': '#8B4513'}}}%%
+
+graph TB
+    %% Estilos
+    classDef internet fill:#2c3e50,stroke:#34495e,color:#fff,stroke-width:2px
+    classDef router fill:#e74c3c,stroke:#c0392b,color:#fff,stroke-width:2px
+    classDef proxmox fill:#0078d4,stroke:#005a9e,color:#fff,stroke-width:3px
+    classDef lxc fill:#2ecc71,stroke:#27ae60,color:#fff,stroke-width:2px
+    classDef vm fill:#f39c12,stroke:#e67e22,color:#fff,stroke-width:3px
+    classDef docker fill:#2496ed,stroke:#0078d4,color:#fff,stroke-width:2px
+    classDef remote fill:#9b59b6,stroke:#8e44ad,color:#fff,stroke-width:2px
+
+    %% Internet
+    INTERNET[INTERNET]:::internet
+
+    %% Router
+    ROUTER[Router / Firewall<br/>192.168.1.1<br/>DHCP + DNS delegado<br/>Sin puertos WAN abiertos]:::router
+
+    %% Proxmox Host
+    PROXMOX[Dell OptiPlex 7050<br/>Proxmox VE 8.x<br/>i5 4 hilos / 32 GB RAM<br/>IP: 192.168.1.10<br/>Bridge: vmbr0<br/>UEFI + VT-x]:::proxmox
+
+    %% LXC Containers
+    PIHOLE[LXC: Pi-hole<br/>192.168.1.20<br/>DNS + bloqueo anuncios<br/>vCPU:1 RAM:512MB]:::lxc
+    TAILSCALE[LXC: Tailscale<br/>192.168.1.21<br/>Red mesh VPN<br/>vCPU:1 RAM:256MB]:::lxc
+    UPTIME[LXC: Uptime Kuma<br/>192.168.1.22<br/>Monitoreo<br/>vCPU:1 RAM:512MB]:::lxc
+    CLOUDFLARED[LXC: Cloudflared<br/>192.168.1.23<br/>Cloudflare Tunnel<br/>vCPU:1 RAM:256MB]:::lxc
+
+    %% VM Docker
+    VMDOCKER[VM: Docker<br/>192.168.1.30<br/>Debian 12<br/>vCPU:2 RAM:6GB<br/>Disco:64GB]:::vm
+
+    %% Docker containers inside VM
+    NEXTCLOUD[Docker: Nextcloud<br/>:8080<br/>Nube personal / archivos]:::docker
+    IMMICH[Docker: Immich<br/>:2283<br/>Galería de fotos]:::docker
+    HA[Docker: Home Assistant<br/>:8123<br/>Automatización hogar]:::docker
+    PORTAINER[Docker: Portainer<br/>:9000<br/>Gestión contenedores<br/>Solo LAN]:::docker
+    DB1[(MariaDB<br/>Nextcloud)]:::docker
+    DB2[(PostgreSQL<br/>Immich)]:::docker
+    REDIS[(Redis<br/>Immich)]:::docker
+
+    %% Remote access
+    TAILSCALE_MESH[Tailscale Mesh<br/>100.x.y.z<br/>WireGuard<br/>Dispositivos autorizados]:::remote
+    CLOUD_TUNNEL[Cloudflare Tunnel<br/>dominio.tld<br/>HTTPS<br/>Sin puertos WAN]:::remote
+
+    %% Conexiones
+    INTERNET --> ROUTER
+    ROUTER --> PROXMOX
+    
+    PROXMOX --> PIHOLE
+    PROXMOX --> TAILSCALE
+    PROXMOX --> UPTIME
+    PROXMOX --> CLOUDFLARED
+    PROXMOX --> VMDOCKER
+    
+    VMDOCKER --> NEXTCLOUD
+    VMDOCKER --> IMMICH
+    VMDOCKER --> HA
+    VMDOCKER --> PORTAINER
+    NEXTCLOUD --> DB1
+    IMMICH --> DB2
+    IMMICH --> REDIS
+    
+    %% Acceso remoto
+    TAILSCALE -.-> TAILSCALE_MESH
+    CLOUDFLARED -.-> CLOUD_TUNNEL
+    
+    %% DNS
+    PIHOLE -.->|DNS LAN| ROUTER
+    PIHOLE -.->|DNS LAN| PROXMOX
+    PIHOLE -.->|DNS LAN| VMDOCKER
+
+    %% Subgrafos
+    subgraph LAN [Red Local 192.168.1.0/24]
+        PROXMOX
+        PIHOLE
+        TAILSCALE
+        UPTIME
+        CLOUDFLARED
+        VMDOCKER
+        NEXTCLOUD
+        IMMICH
+        HA
+        PORTAINER
+        DB1
+        DB2
+        REDIS
+    end
+
+    subgraph REMOTE [Acceso Remoto Seguro]
+        TAILSCALE_MESH
+        CLOUD_TUNNEL
+    end
+
+    linkStyle default stroke-width:2px,fill:none,stroke:#333
+    linkStyle 11,12 stroke:#9b59b6,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 13,14,15 stroke:#2ecc71,stroke-width:1px,stroke-dasharray: 3 3
