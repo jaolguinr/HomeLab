@@ -42,7 +42,7 @@ El objetivo es albergar máquinas virtuales (VM) y contenedores (LXC/Docker) con
 
 | Categoría | Solución | Formato |
 |-----------|----------|---------|
-| Hipervisor | **Proxmox VE 8.x** (Debian-based) | Metal desnudo |
+| Hipervisor | **Proxmox VE 8.x** (Debian-based) | Bookworm |
 | Contenedores ligeros | **LXC** (Proxmox) | Pi-hole, AdGuard Home, Tailscale, Cloudflare Tunnel, Uptime Kuma |
 | Contenedores aplicaciones | **Docker** (VM Debian dedicada) | Nextcloud, Immich, Home Assistant, Portainer |
 | Bloqueo de anuncios | Pi-hole / AdGuard Home | LXC |
