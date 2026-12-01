@@ -27,7 +27,7 @@ El objetivo es albergar máquinas virtuales (VM) y contenedores (LXC/Docker) con
 
 | Componente | Especificación |
 |------------|----------------|
-| Servidor | Dell OptiPlex 7050 (SFF / Micro / Tower) |
+| Servidor | Dell OptiPlex 7050 (SFF) |
 | Procesador | Intel Core i5 (6ª o 7ª generación, 4 núcleos / 4 hilos) |
 | Memoria RAM | 32 GB DDR4 |
 | Almacenamiento | 1× SSD SATA o NVMe (sistema y VMs) + opcional HDD para datos/backups |
