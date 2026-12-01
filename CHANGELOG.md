@@ -5,7 +5,7 @@ Todos los cambios notables del HomeLab se documentarán en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y el proyecto adhiere al [Versionado Semántico](https://semver.org/lang/es/spec.html).
 
-## [No publicado]
+## [Public]
 
 ### Agregado
 - Documentación inicial de planificación, análisis, diseño e implementación.
