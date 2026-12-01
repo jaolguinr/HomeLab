@@ -17,7 +17,7 @@
 | Memoria RAM | 32 GB DDR4 (2× 16 GiB, 2667 MT/s, configurado a 2133 MT/s) |
 | Disco 1 (Sistema) | NVMe WDC PC SN530 256 GB (nvme0n1, 238.5 GB) |
 | Disco 2 (Datos / Backup) | 2× HDD 1 TB: Seagate ST1000LM035-1RK172 (sda) + Toshiba MQ01ABD100 (sdb) |
-| Red | 1× Ethernet Gigabit (enp1s0, DOWN) + 2× WiFi (wlan0, wlan1) + Tailscale (100.106.226.4/32) |
+| Red | 1× Ethernet Gigabit (enp1s0, DOWN) + 2× WiFi (wlan0, wlan1) + Tailscale |
 | Video | DisplayPort / HDMI integrado (consola local) |
 | Puerto serie | 1× RS-232 (opcional) |
 | BIOS versión | 1.27.0 (Dell Inc., 09/18/2023) |
@@ -151,7 +151,7 @@
 - Administrador: ____________________
 - Proveedor de Internet: ____________________
 - Modelo del router: ____________________
-- Documentación completa: repositorio GitHub `homelab-optiplex-7050`
+- Documentación completa: repositorio GitHub `HomeLab`
 
 ---
 
