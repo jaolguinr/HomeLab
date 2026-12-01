@@ -38,7 +38,7 @@ Distribución sugerida y conservadora:
 ### 1.4 Red
 - 1× puerto Gigabit Ethernet (enp1s0, 1 Gbps full duplex) — actualmente DOWN, se requiere cable de red conectado para uso en servidor.
 - 2× interfaces WiFi (wlan0, wlan1) disponibles como alternativa o respaldo.
-- 1× interfaz Tailscale (tailscale0, 100.106.226.4/32) ya configurada y activa.
+- 1× interfaz Tailscale (tailscale0) ya configurada y activa.
 - Suficiente para tráfico doméstico y servicios del HomeLab.
 - No hay red dedicada de almacenamiento ni redundancia de enlaces (no bonding).
 
